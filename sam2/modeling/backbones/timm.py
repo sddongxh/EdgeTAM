@@ -26,7 +26,9 @@ class TimmBackbone(nn.Module):
 
         backbone = create_model(
             name,
-            pretrained=True,
+            # ImageNet weights are overwritten by the EdgeTAM checkpoint
+            # (strict load in build_sam._load_checkpoint); skip the HF download.
+            pretrained=False,
             in_chans=3,
             features_only=True,
             out_indices=out_indices,
